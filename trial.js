@@ -95,6 +95,43 @@
       status.hidden=true;
     };
   };
+  function fitInlineForm() {
+    const board=inline.closest('.t396__artboard');
+    const intro=board.querySelector('[data-elem-id="1481028460033"]');
+    const photo=board.querySelector('[data-elem-id="1605036128383"], [data-elem-id="1792361321792000001"]');
+    function fitForm(){
+      const y=intro.offsetTop+intro.offsetHeight+28;
+      inline.style.setProperty('top',y+'px','important');
+      const end=Math.max(y+inline.offsetHeight,photo.offsetTop+photo.offsetHeight);
+      board.style.setProperty('height',(end+52)+'px','important');
+    }
+    const fitObserver=new ResizeObserver(fitForm);
+    [inline,intro,photo].forEach(el=>fitObserver.observe(el));
+    window.addEventListener('resize',fitForm);
+    window.addEventListener('load',fitForm);
+    fitForm();
+  }
+
+  if (inline.dataset.branch) {
+    dialog.remove();
+    signup(inline, 'branch');
+    const anchor = document.createElement('span');
+    anchor.id = 'form';
+    inline.prepend(anchor);
+    const form = inline.querySelector('form');
+    const branch = document.createElement('input');
+    branch.type = 'hidden';
+    branch.name = 'branch';
+    branch.value = inline.dataset.branch;
+    const summary = document.createElement('div');
+    summary.className = 'yd-branch';
+    const title = document.createElement('strong');
+    title.textContent = 'Филиал «' + branch.value + '»';
+    summary.append(title, inline.dataset.address);
+    form.prepend(summary, branch);
+    fitInlineForm();
+    return;
+  }
   if (!hero) {
     dialog.remove();
     const box = inline.closest('#form');
@@ -132,20 +169,7 @@
   const banner = hero.querySelector('.trial-banner');
   const bar = document.querySelector('.trial-bar');
   signup(inline,'main');
-  const board=inline.closest('.t396__artboard');
-  const intro=board.querySelector('[data-elem-id="1481028460033"]');
-  const photo=board.querySelector('[data-elem-id="1605036128383"]');
-  function fitForm(){
-    const y=intro.offsetTop+intro.offsetHeight+28;
-    inline.style.setProperty('top',y+'px','important');
-    const end=Math.max(y+inline.offsetHeight,photo.offsetTop+photo.offsetHeight);
-    board.style.setProperty('height',(end+52)+'px','important');
-  }
-  const fitObserver=new ResizeObserver(fitForm);
-  [inline,intro,photo].forEach(el=>fitObserver.observe(el));
-  window.addEventListener('resize',fitForm);
-  window.addEventListener('load',fitForm);
-  fitForm();
+  fitInlineForm();
   const menu=document.querySelector('.tmenu-mobile_positionfixed');
   function refresh(){
     const top=menu && menu.offsetWidth ? Math.max(0,menu.getBoundingClientRect().bottom):0;
