@@ -55,6 +55,7 @@
       </form>
       <p class="yd-result" tabindex="-1" hidden>Форма заполнена. Это демонстрация, заявка не отправлена.</p>`;
     const form = host.querySelector('form');
+    if (inline.dataset.branch) prefillBranch(form);
     const status = host.querySelector('.yd-result');
     const [name,phone,consent] = form.querySelectorAll('input');
     const category = form.querySelector('select');
@@ -112,13 +113,7 @@
     fitForm();
   }
 
-  if (inline.dataset.branch) {
-    dialog.remove();
-    signup(inline, 'branch');
-    const anchor = document.createElement('span');
-    anchor.id = 'form';
-    inline.prepend(anchor);
-    const form = inline.querySelector('form');
+  function prefillBranch(form) {
     const branch = document.createElement('input');
     branch.type = 'hidden';
     branch.name = 'branch';
@@ -129,10 +124,15 @@
     title.textContent = 'Филиал «' + branch.value + '»';
     summary.append(title, inline.dataset.address);
     form.prepend(summary, branch);
-    fitInlineForm();
-    return;
   }
-  if (!hero) {
+
+  if (inline.dataset.branch) {
+    signup(inline, 'branch');
+    const anchor = document.createElement('span');
+    anchor.id = 'form';
+    inline.prepend(anchor);
+    fitInlineForm();
+  } else if (!hero) {
     dialog.remove();
     const box = inline.closest('#form');
     const reset = signup(inline,'detail');
@@ -153,7 +153,7 @@
     return;
   }
   const resetModal=signup(dialog.querySelector('.yd-modal-contact'),'modal');
-  document.querySelectorAll('.trial-banner button,.trial-bar button').forEach(button=>{
+  document.querySelectorAll('.trial-banner button,.trial-bar button,.branch-trial').forEach(button=>{
     button.onclick=()=>{
       dialog.showModal();
       dialog.scrollTop=0;
@@ -166,6 +166,7 @@
   };
   dialog.onclose=resetModal;
 
+  if (!hero) return;
   const banner = hero.querySelector('.trial-banner');
   const bar = document.querySelector('.trial-bar');
   signup(inline,'main');
