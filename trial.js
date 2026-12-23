@@ -1,5 +1,6 @@
 (() => {
   const hero = document.querySelector('#rec548490078');
+  if (hero) {
   const slot = hero.querySelector('[data-elem-id="1674223885709"]');
   const offer = '<strong>Первое пробное занятие — бесплатно!</strong><button type="button" class="trial-open" aria-haspopup="dialog">Хочу на пробное занятие</button>';
   const banner = document.createElement('div');
@@ -18,6 +19,8 @@
     link.setAttribute('aria-label','Позвонить в ЯросДанс');
     bar.append(link);
   }
+  document.body.append(bar);
+  }
   const dialog = document.createElement('dialog');
   dialog.className = 'trial-dialog';
   dialog.setAttribute('aria-labelledby','trial-title');
@@ -26,7 +29,7 @@
     <h2 id="trial-title">Запись на бесплатное пробное занятие</h2>
     <p>Познакомься с преподавателем и попробуй новое направление.</p>
     <div class="yd-modal-contact"></div>`;
-  document.body.append(bar,dialog);
+  document.body.append(dialog);
   const inline = document.querySelector('.yd-contact');
   const signup = (host, prefix) => {
     host.innerHTML = `
@@ -92,8 +95,36 @@
       status.hidden=true;
     };
   };
-  signup(inline,'main');
   const resetModal=signup(dialog.querySelector('.yd-modal-contact'),'modal');
+  const choice = document.getElementById('style-choice');
+  if (choice) {
+    const field=choice.cloneNode(true);
+    field.id='signup-style';
+    field.style.removeProperty('display');
+    field.querySelector('select').id='signup-style-select';
+    dialog.querySelector('.yd-category').after(field);
+    dialog.querySelector('h2 + p').remove();
+  }
+  document.querySelectorAll('.trial-banner button,.trial-bar button,#direction-signup').forEach(button=>{
+    button.onclick=()=>{
+      if(choice){
+        dialog.querySelector('[name=category]').value=document.getElementById('age-choice').value;
+        dialog.querySelector('#signup-style-select').value=choice.querySelector('select').value;
+      }
+      dialog.showModal();
+      dialog.scrollTop=0;
+    };
+  });
+  dialog.querySelector('.trial-close').onclick=()=>dialog.close();
+  dialog.onclick=e=>{
+    const b=dialog.getBoundingClientRect();
+    if(e.target===dialog && (e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom))dialog.close();
+  };
+  dialog.onclose=resetModal;
+  if (!hero) return;
+  const banner = hero.querySelector('.trial-banner');
+  const bar = document.querySelector('.trial-bar');
+  signup(inline,'main');
   const board=inline.closest('.t396__artboard');
   const intro=board.querySelector('[data-elem-id="1481028460033"]');
   const photo=board.querySelector('[data-elem-id="1605036128383"]');
@@ -108,16 +139,6 @@
   window.addEventListener('resize',fitForm);
   window.addEventListener('load',fitForm);
   fitForm();
-  for (const button of [banner,bar].map(e=>e.querySelector('button'))) button.onclick=()=>{
-    dialog.showModal();
-    dialog.scrollTop=0;
-  };
-  dialog.querySelector('.trial-close').onclick=()=>dialog.close();
-  dialog.onclick=e=>{
-    const b=dialog.getBoundingClientRect();
-    if(e.target===dialog && (e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom))dialog.close();
-  };
-  dialog.onclose=resetModal;
   const menu=document.querySelector('.tmenu-mobile_positionfixed');
   function refresh(){
     const top=menu && menu.offsetWidth ? Math.max(0,menu.getBoundingClientRect().bottom):0;

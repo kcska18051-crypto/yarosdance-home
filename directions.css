@@ -1,0 +1,38 @@
+.yd-wire,.yd-wire *{box-sizing:border-box}
+.yd-wire{width:min(1160px,calc(100% - 40px));margin:auto;padding:56px 0;color:#222;font:16px/1.5 Montserrat,Arial,sans-serif;scroll-margin-top:32px}
+.yd-wire h2,.yd-wire h1{font:700 clamp(28px,4vw,48px)/1.15 Montserrat,Arial,sans-serif;margin:0 0 28px;overflow-wrap:anywhere}
+.yd-categories,.yd-coaches,.yd-filters,.yd-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#directions .yd-categories a,.yd-coaches div,.yd-media,.yd-schedule{background:#e5e5e5;color:#333;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;text-decoration:none}
+#directions .yd-categories a{aspect-ratio:1;font-size:clamp(17px,2vw,24px);font-weight:700;flex-direction:column;gap:10px}
+#directions .yd-categories a:after{content:"→";font:28px Arial}
+#directions .yd-categories a:hover,#directions .yd-categories a:focus-visible{background:#d4d4d4}
+.yd-detail{margin:0;font-family:Arial,sans-serif}
+.yd-detail .yd-wire{padding-top:24px}
+.yd-wire nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid #ccc;margin-bottom:40px}
+.yd-wire nav a{color:inherit}
+.yd-wire nav span{font-weight:bold}
+.yd-filters,.yd-overview{grid-template-columns:1fr 1fr}
+.yd-filters label{font-weight:bold;min-width:0}
+.yd-filters select{box-sizing:border-box;display:block;width:100%;padding:12px 10px;margin-top:6px;font:400 16px Arial;border:1px solid #888;background:white;color:#222}
+.yd-hint{font-size:14px;color:#555;margin:12px 0 28px}
+.yd-detail .yd-wire h2{font-size:clamp(23px,3vw,32px);margin:44px 0 18px}
+.yd-detail .yd-summary h2{margin-top:0}
+.yd-summary{background:#f4f4f4;padding:32px;min-width:0}
+.yd-summary p{margin:0 0 32px}
+.yd-summary button,.yd-detail .trial-open{background:#333;color:white;font:bold 16px Arial;padding:15px;cursor:pointer;border:0;border-radius:0;white-space:normal}
+.yd-detail .trial-dialog{font-family:Arial,sans-serif;border-radius:0}
+.yd-coaches div,.yd-media{min-height:220px}
+.yd-schedule{min-height:120px}
+@media(max-width:760px){
+ .yd-wire{padding:36px 0}
+ .yd-categories,.yd-filters,.yd-overview,.yd-coaches{grid-template-columns:100%;gap:14px}
+ #directions .yd-categories a{aspect-ratio:auto;min-height:135px;font-size:20px}
+ .yd-summary{padding:20px}
+ .yd-coaches div{min-height:120px}
+ .yd-media{min-height:170px}
+ .yd-wire nav{font-size:14px;margin-bottom:24px}
+}
+#styles{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+#styles button{border:1px solid transparent;background:#e5e5e5;color:#222;font:600 15px Arial;padding:12px 16px;min-height:44px;cursor:pointer}
+#styles button[aria-pressed=true]{background:#333;color:#fff}
+#styles button:hover{border-color:#333}

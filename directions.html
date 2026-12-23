@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
+<title>Направления — ЯросДанс</title>
+<link rel="stylesheet" href="./trial.css?v=category1">
+<link rel="stylesheet" href="./directions.css">
+<script defer src="./directions.js"></script>
+<script defer src="./trial.js?v=categories2"></script>
+</head>
+<body class="yd-detail">
+<main class="yd-wire">
+  <nav><a href="./#directions">← Все направления</a><span>ЯросДанс</span></nav>
+  <h1>Направления</h1>
+  <div class="yd-filters">
+    <label>Кто будет заниматься?
+      <select id="age-choice">
+        <option value="child">Ребёнок</option>
+        <option value="teen">Подросток</option>
+        <option value="adult">Взрослый</option>
+      </select>
+    </label>
+    <label id="style-choice">Направление
+      <select id="dance-choice" name="style">
+        <option>Хип-хоп</option>
+        <option>Брейкинг</option>
+        <option>Хаус</option>
+        <option>Дэнсхолл</option>
+        <option>Современная хореография</option>
+      </select>
+    </label>
+  </div>
+  <div id="styles" role="group" aria-label="Танцевальные направления"></div>
+  <p class="yd-hint">Примеры направлений. Список для каждой возрастной группы уточняется.</p>
+  <section class="yd-overview">
+    <div class="yd-media">Фото или видео занятия</div>
+    <div class="yd-summary">
+      <h2 id="style-name" aria-live="polite"></h2>
+      <p>Описание направления, уровень подготовки и программа первого занятия</p>
+      <button id="direction-signup" type="button" aria-haspopup="dialog">Хочу на пробное занятие</button>
+    </div>
+  </section>
+  <h2>Команда тренеров</h2>
+  <div class="yd-coaches">
+    <div>Фото и имя тренера</div><div>Фото и имя тренера</div><div>Фото и имя тренера</div>
+  </div>
+  <h2>Расписание</h2>
+  <div class="yd-schedule">Филиал, дни и время занятий, тренер группы</div>
+</main>
+</body>
+</html>
