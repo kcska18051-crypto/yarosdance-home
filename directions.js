@@ -1,11 +1,16 @@
-const age = document.querySelector('#age-choice');
-const dance = document.querySelector('#dance-choice');
-const url = new URL(location.href);
-function restore(select, value) {
-  if ([...select.options].some(option => option.value === value)) select.value = value;
-}
-restore(age, url.searchParams.get('category'));
-restore(dance, url.searchParams.get('style'));
+const params = new URLSearchParams(location.search);
+const audiences = {
+  child: ['для детей', 'Выберите стиль для ребёнка и познакомьтесь с тренером на пробном занятии. Поможем подобрать группу по возрасту и уровню подготовки.'],
+  teen: ['для подростков', 'Попробуй разные движения, найди свой стиль и познакомься с ребятами, которые любят танцевать.'],
+  adult: ['для взрослых', 'Начать можно в любом возрасте. Выберите стиль и приходите на пробное занятие, даже если раньше не танцевали.']
+};
+const category = Object.hasOwn(audiences,params.get('category')) ? params.get('category') : 'adult';
+const [audience,intro] = audiences[category];
+const heading = 'Танцы ' + audience + ' в Ярославле';
+document.title = heading + ' | ЯросДанс';
+document.querySelector('h1').textContent = heading;
+document.querySelector('#audience-intro').textContent = intro;
+const names = ['Хип-хоп','Брейкинг','Хаус','Дэнсхолл','Современная хореография'];
 const programs = [
  ['Лови ритм всем телом. В хип-хопе мягкий кач сочетается с резкими акцентами и свободной импровизацией.', 'Попробуй поймать пульс музыки, добавить шаги и собрать их в короткую связку.'],
  ['От шагов стоя до движений на полу. В брейкинге важны чувство ритма, сила и контроль тела.', 'Начать можно с простых шагов в ритм, переноса веса и безопасных переходов на пол под руководством тренера.'],
@@ -13,47 +18,43 @@ const programs = [
  ['Танцевальный стиль с Ямайки. Узнаваемые шаги и движения корпуса следуют за акцентами музыки.', 'Попробуй базовый шаг, добавь движение плеч и соедини их под музыку.'],
  ['Исследуй, как меняется движение от дыхания, паузы и переноса веса. Здесь важны и плавные переходы, и контрасты.', 'Начать можно с баланса, мягких наклонов и переходов между движениями в разном темпе.']
 ];
+
+const formBox = document.querySelector('#form');
 const styles = document.querySelector('#styles');
-const buttons = Array.from(dance.options, option => {
-  const button = document.createElement('button');
-  button.textContent = option.text;
-  button.onclick = () => {
-    dance.value = option.value;
-    updateSelection();
-    document.querySelector('.dance-cover').scrollIntoView({block:'start'});
-  };
+const buttons = names.map((name,i)=>{
+  const button=document.createElement('button');
+  button.textContent=name;
+  button.setAttribute('aria-controls','style-name selection');
+  button.onclick=()=>selectStyle(i);
   styles.append(button);
   return button;
 });
-document.querySelector('#style-choice').style.display = 'none';
-function updateSelection() {
-  buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(dance.selectedIndex === i)));
-  const audience = {child:'для детей', teen:'для подростков', adult:'для взрослых'}[age.value];
-  const title = dance.value + ' ' + audience;
-  const [description,lesson] = programs[dance.selectedIndex];
+function selectStyle(i){
+  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+  const name=names[i];
+  const [description,lesson]=programs[i];
   document.querySelector('#description').textContent=description;
   document.querySelector('#lesson').textContent=lesson;
-  document.querySelector('#group').textContent=title;
-  document.querySelector('#shoes').textContent=dance.selectedIndex===0?'Для хип-хопа подойдут удобные кроссовки.':'Уточни у администратора, какая обувь подойдёт для занятия.';
-  document.querySelector('#style-name').textContent = title;
-  document.querySelector('h1').classList.toggle('long',dance.selectedIndex===4);
-  document.title = title + ' — ЯросДанс';
-  url.searchParams.set('category', age.value);
-  url.searchParams.set('style', dance.value);
-  history.replaceState(null, '', url);
+  document.querySelector('#group').textContent=name+' '+audience;
+  document.querySelector('#shoes').textContent=i===0?'Для хип-хопа подойдут удобные кроссовки.':'Уточни у администратора, какая обувь подойдёт для занятия.';
+  document.querySelector('#style-name').textContent=name;
+  document.querySelector('#style-photo').textContent='Фото или видео занятия · '+name;
+  document.querySelector('#selection').textContent=name+' '+audience;
+  formBox.dataset.category=category;
+  formBox.dataset.style=name;
+  formBox.dispatchEvent(new Event('stylechange'));
 }
-age.onchange = dance.onchange = updateSelection;
-updateSelection();
-
-const primary = document.querySelector('#direction-signup');
-const bar = document.querySelector('.trial-bar');
-const bottom = document.querySelector('.end-book');
+selectStyle(Math.max(0,names.indexOf(params.get('style'))));
+const primary=document.querySelector('#direction-signup');
+const bar=document.querySelector('.trial-bar');
+const bottom=document.querySelector('.end-book');
+primary.onclick=()=>document.querySelector('#choose').scrollIntoView();
 document.querySelectorAll('[data-book]').forEach(button=>{
-  button.setAttribute('aria-haspopup','dialog');
-  button.onclick=()=>primary.click();
+  button.onclick=()=>formBox.scrollIntoView({block:'start'});
 });
 function pin(){
-  bar.hidden=primary.getBoundingClientRect().bottom>0 || bottom.getBoundingClientRect().top<innerHeight-30;
+  const r=formBox.getBoundingClientRect();
+  bar.hidden=primary.getBoundingClientRect().bottom>0 || (r.top<=100 && r.bottom>0) || bottom.getBoundingClientRect().top<innerHeight-30;
 }
 window.addEventListener('scroll',pin,{passive:true});
 window.addEventListener('resize',pin);

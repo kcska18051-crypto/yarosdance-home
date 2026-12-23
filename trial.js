@@ -95,22 +95,29 @@
       status.hidden=true;
     };
   };
-  const resetModal=signup(dialog.querySelector('.yd-modal-contact'),'modal');
-  const choice = document.getElementById('style-choice');
-  if (choice) {
-    const field=choice.cloneNode(true);
-    field.id='signup-style';
-    field.style.removeProperty('display');
-    field.querySelector('select').id='signup-style-select';
-    dialog.querySelector('.yd-category').after(field);
-    dialog.querySelector('h2 + p').remove();
+  if (!hero) {
+    dialog.remove();
+    const box = inline.closest('#form');
+    const reset = signup(inline,'detail');
+    const form = inline.querySelector('form');
+    const category = form.querySelector('[name=category]');
+    category.closest('label').hidden = true;
+    const style = document.createElement('input');
+    style.type='hidden';
+    style.name='style';
+    form.append(style);
+    const sync = () => {
+      if (form.hidden) reset();
+      category.value=box.dataset.category;
+      style.value=box.dataset.style;
+    };
+    box.addEventListener('stylechange',sync);
+    sync();
+    return;
   }
-  document.querySelectorAll('.trial-banner button,.trial-bar button,#direction-signup').forEach(button=>{
+  const resetModal=signup(dialog.querySelector('.yd-modal-contact'),'modal');
+  document.querySelectorAll('.trial-banner button,.trial-bar button').forEach(button=>{
     button.onclick=()=>{
-      if(choice){
-        dialog.querySelector('[name=category]').value=document.getElementById('age-choice').value;
-        dialog.querySelector('#signup-style-select').value=choice.querySelector('select').value;
-      }
       dialog.showModal();
       dialog.scrollTop=0;
     };
@@ -121,7 +128,7 @@
     if(e.target===dialog && (e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom))dialog.close();
   };
   dialog.onclose=resetModal;
-  if (!hero) return;
+
   const banner = hero.querySelector('.trial-banner');
   const bar = document.querySelector('.trial-bar');
   signup(inline,'main');

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="./trial.css?v=category1">
 <link rel="stylesheet" href="./directions.css?v=wire2">
 <script defer src="./directions.js?v=wire2"></script>
-<script defer src="./trial.js?v=categories2"></script>
+<script defer src="./trial.js?v=funnel1"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Unbounded:wght@700;800;900&amp;display=swap">
 </head>
 <body class="yd-detail">
@@ -20,35 +20,27 @@
 <main>
 <section class="dance-cover">
 <div class="wrap">
-<a href="#choose" class="change">Выбрать другой стиль ↓</a>
-<h1 id="style-name" aria-live="polite"></h1>
-<p id="description"></p>
+<h1></h1>
+<p id="audience-intro"></p>
 <div class="invite"><strong>Первое пробное занятие — бесплатно!</strong>
-<button id="direction-signup" class="trial-open" aria-haspopup="dialog">Хочу на пробное занятие</button></div>
+<button id="direction-signup" class="trial-open">Хочу на пробное занятие</button></div>
 </div></section>
 <section class="wrap part" id="choose">
-<h2>Выбери направление</h2>
-  <div class="yd-filters">
-    <label>Кто будет заниматься?
-      <select id="age-choice">
-        <option value="child">Ребёнок</option>
-        <option value="teen">Подросток</option>
-        <option value="adult">Взрослый</option>
-      </select>
-    </label>
-    <label id="style-choice">Направление
-      <select id="dance-choice" name="style">
-        <option>Хип-хоп</option>
-        <option>Брейкинг</option>
-        <option>Хаус</option>
-        <option>Дэнсхолл</option>
-        <option>Современная хореография</option>
-      </select>
-    </label>
-  </div>
+<h2>Выберите направление</h2>
   <div id="styles" role="group" aria-label="Танцевальные направления"></div>
   <p class="yd-hint">Примеры направлений. Список для каждой возрастной группы уточняется.</p>
 
+<div class="choice-content">
+  <div class="style-info" aria-live="polite">
+    <div class="style-photo" id="style-photo"></div>
+    <h3 id="style-name"></h3><p id="description"></p>
+  </div>
+  <div id="form" class="style-book">
+    <h3>Запись на бесплатный пробный урок</h3>
+    <p id="selection"></p>
+    <div class="yd-contact"></div>
+  </div>
+</div>
 </section>
 <section class="first"><div class="wrap part split">
 <div><h2>Первое занятие</h2><p id="lesson"></p></div>
@@ -64,4 +56,5 @@
 <div class="end-book"><button class="trial-open" data-book>Хочу на пробное занятие</button><a href="./#branches">Посмотреть филиалы →</a></div>
 </div></section></main>
 <div class="trial-bar" hidden><div class="trial-row"><strong>Первое пробное занятие — бесплатно!</strong><button class="trial-open" data-book>Хочу на пробное занятие</button></div><a href="tel:+74852662353" aria-label="Позвонить в ЯросДанс">66-23-53</a></div>
+<footer class="school-footer"><div class="motto">Будь с нами<span>!</span> Будь в танце<span>!</span> Будь в ЯросДансе<span>!</span></div><div class="t-container t-align_left"> <div class="t344__col t-col t-col_3"> <div class="t344__title t-name t-name_xs" field="title"><span style="color: rgb(235, 235, 235);">Меню</span></div> <div class="t344__descr t-descr t-descr_xxs" field="descr"><ul><li data-list="bullet" style="color: rgb(255, 255, 255);"><a href="./" style="color: rgb(255, 255, 255);">Главная</a></li><li data-list="bullet" style="color: rgb(255, 255, 255);"><a href="#form" style="color: rgb(255, 255, 255);">Запись на занятия</a></li><li data-list="bullet" style="color: rgb(255, 255, 255);"><a href="./#branches" style="color: rgb(255, 255, 255);">Филиалы</a></li><li data-list="bullet" style="color: rgb(255, 255, 255);"><a href="./#contacts" style="color: rgb(255, 255, 255);">Контакты</a></li></ul></div> </div> <div class="t344__col t-col t-col_3"> <div class="t344__descr t-descr t-descr_xxs" field="descr2"><ul><li data-list="bullet">©️2026 все права защищены</li><li data-list="bullet">ООО "ЯросДанс Ярославль"</li><li data-list="bullet">Генеральный директор: Журавлев Александр Александрович</li><li data-list="bullet" style="color: rgb(255, 255, 255);"><a href="https://docs.google.com/document/d/1ZJkn0RsAMtbdp8VUvJHXmqocvirtLsJZvgjGSw4hsIg/edit" rel="noreferrer noopener" style="color: rgb(255, 255, 255); box-shadow: none; text-decoration: none; border-bottom: 1px solid rgb(255, 255, 255);" target="_blank">Политика конфиденциальности</a></li><li data-list="bullet" style="color: rgb(255, 255, 255);"><a href="https://docs.yandex.ru/docs/view?url=ya-disk%3A%2F%2F%2Fdisk%2FЗагрузки%2Fдокументы%20на%20сайт%2FСОГЛАСИЕ_НА_ОБРАБОТКУ_ПЕРСОНАЛЬНЫХ_ДАННЫХ.pdf&amp;name=СОГЛАСИЕ_НА_ОБРАБОТКУ_ПЕРСОНАЛЬНЫХ_ДАННЫХ.pdf&amp;uid=420514705&amp;nosw=1" rel="noreferrer noopener" style="color: rgb(255, 255, 255); box-shadow: none; text-decoration: none; border-bottom: 1px solid rgb(255, 255, 255);" target="_blank">Согласие на обработку персональных данных</a></li><li data-list="bullet" style="color: rgb(255, 255, 255);"><a href="https://docs.yandex.ru/docs/view?url=ya-disk%3A%2F%2F%2Fdisk%2FЗагрузки%2Fдокументы%20на%20сайт%2FСогласие%20на%20рассылку.pdf&amp;name=Согласие%20на%20рассылку.pdf&amp;uid=420514705" rel="noreferrer noopener" style="color: rgb(255, 255, 255); box-shadow: none; text-decoration: none; border-bottom: 1px solid rgb(255, 255, 255);" target="_blank">Согласие на информационную и рекламную рассылку</a></li></ul></div> </div> <div class="t344__floatbeaker_lr3"></div> <div class="t344__col t-col t-col_3"> <div class="t344__descr t-descr t-descr_xxs" field="descr3"><ul><li data-list="bullet">ИНН 7604281653</li><li data-list="bullet">ОГРН 1157627010628</li><li data-list="bullet">Юридический адрес Ярославль. Ул. Большая Федоровская № 103, литера А, помещение 75</li><li data-list="bullet">Телефон: 8 (4852)662353</li></ul></div> </div> <div class="t344__col t-col t-col_3"> <div class="t344__title t-name t-name_xs" field="title4"><span style="color: rgb(235, 235, 235);">Фактические адреса:</span></div> <div class="t344__descr t-descr t-descr_xxs" field="descr4">ул. Большая Федоровская, д. 103<br/>пр-кт Ленинградский, 52 Г<br/>пр-кт Машиностроителей, 9Б<br/>ул. Труфанова, 28<br/>пр-кт Московский, 80А</div> </div> </div></footer>
 </body></html>
