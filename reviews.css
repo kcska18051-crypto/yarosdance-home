@@ -1,28 +1,39 @@
-.yd-reviews{width:min(760px,calc(100% - 32px));margin:auto;--gold:#ffc700}
-.yd-reviews [hidden]{display:none!important}
-.yd-reviews button{border:0;cursor:pointer;padding:0;background:none;color:inherit;font:inherit;touch-action:manipulation}
-.yd-reviews button:focus-visible{outline:3px solid #448aff;outline-offset:3px}
-.yd-stage,.yd-reviews dialog{background:white;color:#111;border-radius:14px;padding:clamp(20px,4vw,44px);box-sizing:border-box}
-.yd-stage{touch-action:pan-y pinch-zoom}
-.yd-reviews .yd-name{font-size:clamp(20px,4vw,28px);font-weight:700;line-height:1.25}
-.yd-reviews .yd-info{font-size:15px;margin:6px 0 22px;line-height:1.4}
-.yd-reviews .yd-copy{font-size:18px;line-height:1.5;overflow-wrap:anywhere}
-.yd-card .yd-copy{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden;height:10.5em}
-.yd-reviews .yd-more{font:600 15px Montserrat,Arial,sans-serif;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#e5ad00;text-decoration-thickness:2px;margin-top:10px;min-height:44px}
-.yd-reviews .yd-more[hidden]{display:block!important;visibility:hidden}
-.yd-nav,.yd-dots,.yd-index{display:flex;align-items:center;justify-content:center}
-.yd-nav{gap:24px;margin-top:24px;color:white;font:600 15px Montserrat,Arial,sans-serif}
-.yd-index{flex-direction:column;gap:3px}
-.yd-nav .yd-prev,.yd-nav .yd-next,.yd-close button{background:var(--gold);color:#111;width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
-.yd-prev:before,.yd-next:before{content:"";width:12px;height:12px;border-top:3px solid;border-right:3px solid;transform:translateX(-2px) rotate(45deg)}
-.yd-prev:before{transform:translateX(2px) rotate(-135deg)}
-.yd-dots button{width:24px;height:24px;display:grid;place-items:center}
-.yd-dots button:before{content:"";width:8px;height:8px;border-radius:50%;background:#888}
-.yd-dots button[aria-current=true]:before{background:var(--gold);width:12px;height:12px}
-.yd-nav button:hover{filter:brightness(1.15)}
-.yd-reviews dialog{position:fixed;margin:auto;border:0;width:min(760px,94vw);max-height:85dvh;padding-top:0;overscroll-behavior:contain}
-.yd-reviews dialog::backdrop{background:#000b}
-.yd-close{position:sticky;top:0;background:white;display:flex;justify-content:flex-end;padding:10px 0;font:30px Arial}
-html:has(.yd-reviews dialog[open]){overflow:hidden}
-@media(max-width:600px){.yd-nav{gap:10px}.yd-reviews .yd-copy{font-size:16px}.yd-reviews .yd-info{min-height:42px;margin-bottom:10px}.yd-stage{padding-bottom:14px}}
-
+.yd-review-nav {
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:24px;
+  margin-top:24px;
+  color:white;
+  font:600 16px/1.5 Montserrat,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.yd-review-nav button {
+  border:0;
+  border-radius:50%;
+  background:#ffc700;
+  width:48px;
+  height:48px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.yd-review-nav button::before {
+  content:"";
+  width:12px;
+  height:12px;
+  border:solid #111;
+  border-width:3px 3px 0 0;
+  transform:translateX(-2px) rotate(45deg);
+}
+.yd-review-nav .yd-review-left::before {transform:translateX(2px) rotate(-135deg)}
+.yd-review-nav button:hover {background:#ffdb50}
+.yd-review-nav button:focus-visible {outline:3px solid #3073ee;outline-offset:3px}
+@media(min-width:961px){
+  .yd-review-nav button {position:absolute;top:var(--review-center);transform:translate(-50%,-50%);z-index:2}
+  .yd-review-left {left:calc(50% - var(--review-offset))}
+  .yd-review-right {left:calc(50% + var(--review-offset))}
+}
