@@ -1,8 +1,8 @@
 .yd-wire,.yd-wire *{box-sizing:border-box}
 .yd-wire{width:min(1160px,calc(100% - 40px));margin:auto;padding:56px 0;color:#222;font:16px/1.5 Montserrat,Arial,sans-serif;scroll-margin-top:32px}
 .yd-wire h2,.yd-wire h1{font:700 clamp(28px,4vw,48px)/1.15 Montserrat,Arial,sans-serif;margin:0 0 28px;overflow-wrap:anywhere}
-.yd-categories,.yd-coaches,.yd-filters,.yd-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-#directions .yd-categories a,.yd-coaches div,.yd-media,.yd-schedule{background:#e5e5e5;color:#333;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;text-decoration:none}
+.yd-categories,.yd-filters,.yd-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#directions .yd-categories a,.yd-media,.yd-schedule{background:#e5e5e5;color:#333;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;text-decoration:none}
 #directions .yd-categories a{aspect-ratio:1;font-size:clamp(17px,2vw,24px);font-weight:700;flex-direction:column;gap:10px}
 #directions .yd-categories a:after{content:"→";font:28px Arial}
 #directions .yd-categories a:hover,#directions .yd-categories a:focus-visible{background:#d4d4d4}
@@ -52,7 +52,6 @@
 .first summary:after{content:"+";font:28px/1 Arial}
 .first details[open] summary:after{content:"−"}
 .first details p{padding-top:12px}
-.yd-coaches div{min-height:200px}
 #group{font-weight:700;color:#ffc700;margin-bottom:14px}
 .end-book{justify-content:center;align-items:center}
 @media(max-width:820px){
@@ -61,8 +60,6 @@
  .yd-detail{font-size:16px}
  .part{padding-block:40px;scroll-margin-top:92px}
  .school-head nav{font-size:13px;gap:16px;min-height:64px}
- .yd-coaches{gap:10px}
- .yd-coaches div{min-height:135px;font-size:14px}
 }
 @media(max-width:600px){
  .school-head nav{font-size:clamp(11px,3.25vw,14px);gap:12px}
@@ -78,8 +75,6 @@
  .yd-filters select{margin-top:6px;width:100%}
  #styles{gap:7px}
  #styles button{padding:10px 12px;font-size:14px}
- .yd-coaches{grid-template-columns:1fr}
- .yd-coaches div{min-height:110px}
  .yd-detail h2{font-size:clamp(21px,6vw,28px)}
 }
 @media(min-width:601px){.yd-detail h1.long{font-size:clamp(30px,4vw,58px);max-width:100%}}
@@ -115,3 +110,20 @@
  .style-book .yd-signup button{font-size:12px;padding-inline:8px}
 }
 @media(max-width:560px){.school-footer .t-container{grid-template-columns:100%;gap:24px;padding:32px 0}}
+.coach-window{overflow:hidden;touch-action:pan-y pinch-zoom;margin-top:30px}
+#coach-track{--gap:24px;display:flex;gap:var(--gap)}
+#coach-track figure{flex:0 0 calc((100% - 2 * var(--gap))/3);min-width:0;margin:0}
+.coach-image{display:grid;place-items:center;aspect-ratio:1.42;background:#e5e5e5;color:#555;font-size:15px}
+#coach-track figcaption{margin-top:16px;font-size:16px;line-height:1.45}
+#coach-track strong{display:block;font:700 19px/1.4 Unbounded,Arial,sans-serif;margin-bottom:5px}
+.coach-carousel .yd-review-pages button:not([aria-current=true])::before{border-color:#777}
+.coach-carousel .yd-review-pages button:hover::before{border-color:#111}
+@media(max-width:960px){
+ #coach-track{--gap:16px}
+ #coach-track figure{flex-basis:calc((100% - var(--gap))/2)}
+}
+@media(max-width:600px){
+ #coach-track figure{flex-basis:100%}
+ #coach-track figcaption{text-align:center}
+ .coach-carousel .yd-review-nav{margin-top:14px}
+}

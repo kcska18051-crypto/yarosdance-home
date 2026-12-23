@@ -7,8 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
 <title>Направления — ЯросДанс</title>
 <link rel="stylesheet" href="./trial.css?v=category1">
-<link rel="stylesheet" href="./directions.css?v=footer3">
-<script defer src="./directions.js?v=agepage2"></script>
+<link rel="stylesheet" href="./reviews.css?v=4">
+<link rel="stylesheet" href="./directions.css?v=coach1">
+<script defer src="./directions.js?v=coach1"></script>
 <script defer src="./trial.js?v=agepage2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Unbounded:wght@700;800;900&amp;display=swap">
 </head>
@@ -50,8 +51,16 @@
 </div></section>
 <section id="team" class="wrap part"><h2>Кто ведёт занятия</h2>
 <p style="max-width:850px;margin-bottom:24px">ЯросДанс сотрудничает с профессиональными танцорами и хореографами, которые делятся своим опытом и помогают ученикам развиваться в выбранном направлении.</p>
-<div class="yd-coaches"><div>Фото и имя тренера</div><div>Фото и имя тренера</div><div>Фото и имя тренера</div></div>
-<p class="yd-hint">В карточках появятся направления тренера, возраст групп и филиалы.</p></section>
+<div class="coach-carousel" role="region" aria-label="Преподаватели по направлениям" aria-roledescription="карусель">
+  <div class="coach-window"><div id="coach-track"></div></div>
+  <div class="yd-review-nav">
+    <button class="yd-review-left" aria-controls="coach-track" aria-label="Предыдущий преподаватель"></button>
+    <div class="yd-review-pages"></div>
+    <button class="yd-review-right" aria-controls="coach-track" aria-label="Следующий преподаватель"></button>
+    <span class="yd-review-status" aria-live="polite" aria-atomic="true"></span>
+  </div>
+</div>
+</section>
 <section id="timetable"><div class="wrap part split">
 <div><h2>Расписание</h2><p id="group"></p><p>Время занятий зависит от филиала и группы. Уточни расписание у администратора по телефону <a href="tel:+74852662353">66-23-53</a> или оставь заявку.</p></div>
 <div class="end-book"><button class="trial-open" data-book>Хочу на пробное занятие</button><a href="./#branches">Посмотреть филиалы →</a></div>
