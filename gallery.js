@@ -1,5 +1,5 @@
 (() => {
-  const track = document.getElementById('central-photos');
+  const track = document.querySelector('.t418__slidecontainer');
   const gallery = track.closest('.t418__gallery');
   const slides = track.querySelectorAll('.t418__item');
   const total = slides.length;

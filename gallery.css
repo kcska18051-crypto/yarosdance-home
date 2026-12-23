@@ -1,0 +1,9 @@
+.t418__gallery {touch-action:pan-y pinch-zoom}
+.t418 .yd-review-pages button::before {border-color:#555}
+.t418 .yd-review-pages button:is(:hover,[aria-current=true])::before {border-color:#ffc700}
+@media(max-width:480px){
+  .t418 .yd-review-nav {gap:3px;margin-inline:8px}
+  .t418 .yd-review-pages {width:calc(100% - 102px);max-width:288px}
+  .t418 .yd-review-pages button {flex:1;min-width:0}
+  .t418 .yd-review-pages button::before {width:7px;height:7px}
+}
