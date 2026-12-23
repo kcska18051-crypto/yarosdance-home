@@ -25,17 +25,79 @@
     <button type="button" class="trial-close" aria-label="Закрыть">×</button>
     <h2 id="trial-title">Запись на бесплатное пробное занятие</h2>
     <p>Познакомься с преподавателем и попробуй новое направление.</p>
-    <p class="trial-note">Это демонстрационная форма. Данные не сохраняются и не отправляются.</p>
-    <form autocomplete="off">
-      <label>Имя<input type="text" required maxlength="80" placeholder="Имя ученика"></label>
-      <label>Телефон<input type="tel" required maxlength="22" placeholder="+7 (___) ___-__-__"></label>
-      <button class="trial-open" type="submit">Хочу на занятие</button>
-    </form>
-    <p role="status" hidden>Проверка пройдена. Это демонстрация, заявка не отправлена.</p>`;
+    <div class="yd-modal-contact"></div>`;
   document.body.append(bar,dialog);
-  const form = dialog.querySelector('form');
-  const status = dialog.querySelector('[role=status]');
-  const [student, tel] = form.querySelectorAll('input');
+  const inline = document.querySelector('.yd-contact');
+  const signup = (host, prefix) => {
+    host.innerHTML = `
+      <form class="yd-signup" autocomplete="off" novalidate>
+        <div class="yd-fields">
+          <label>Имя ученика *<input required type="text" maxlength="80" aria-describedby="${prefix}-name"><span id="${prefix}-name" role="alert"></span></label>
+          <label>Телефон *<input required type="tel" maxlength="24" placeholder="+7 (___) ___-__-__" aria-describedby="${prefix}-phone"><span id="${prefix}-phone" role="alert"></span></label>
+        </div>
+        <label class="yd-check"><input type="checkbox" required aria-describedby="${prefix}-consent"><span>Даю согласие на обработку персональных данных для связи по заявке в соответствии с <a href="https://docs.google.com/document/d/1ZJkn0RsAMtbdp8VUvJHXmqocvirtLsJZvgjGSw4hsIg/edit" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>. *</span></label>
+        <span id="${prefix}-consent" role="alert"></span>
+        <label class="yd-check"><input type="checkbox"><span>Согласен на получение рекламных и информационных рассылок <small>(необязательно)</small></span></label>
+        <div class="yd-required">* Обязательные поля и согласие</div>
+        <button class="trial-open" type="submit">Хочу на занятие</button>
+        <div class="yd-demo">Демонстрационная форма. Данные не сохраняются и не отправляются.</div>
+      </form>
+      <p class="yd-result" tabindex="-1" hidden>Форма заполнена. Это демонстрация, заявка не отправлена.</p>`;
+    const form = host.querySelector('form');
+    const status = host.querySelector('.yd-result');
+    const [name,phone,consent] = form.querySelectorAll('input');
+    const checks = new Map([
+      [name, () => name.value.trim() ? '' : 'Укажи имя ученика'],
+      [phone, () => /^(?:[78])?\d{10}$/.test(phone.value.replace(/[\s()+-]/g,'')) ? '' : 'Укажи телефон с кодом города или оператора'],
+      [consent, () => consent.checked ? '' : 'Подтверди согласие на обработку данных']
+    ]);
+    function validate(input) {
+      const message = checks.get(input)();
+      document.getElementById(input.getAttribute('aria-describedby')).textContent=message;
+      input.setAttribute('aria-invalid',String(Boolean(message)));
+      return !message;
+    }
+    for (const field of checks.keys()) field.oninput=()=>{
+      if(field.getAttribute('aria-invalid')==='true')validate(field);
+    };
+    window.addEventListener('submit', e=>{
+      if(e.target!==form)return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const errors = [...checks.keys()].filter(field=>!validate(field));
+      if(errors.length){
+        errors[0].focus({preventScroll:true});
+        errors[0].scrollIntoView({block:'center'});
+        return;
+      }
+      form.hidden=true;
+      status.hidden=false;
+      status.focus();
+    },true);
+    return () => {
+      form.reset();
+      for(const field of checks.keys())field.removeAttribute('aria-invalid');
+      host.querySelectorAll('[role=alert]').forEach(el=>el.textContent='');
+      form.hidden=false;
+      status.hidden=true;
+    };
+  };
+  signup(inline,'main');
+  const resetModal=signup(dialog.querySelector('.yd-modal-contact'),'modal');
+  const board=inline.closest('.t396__artboard');
+  const intro=board.querySelector('[data-elem-id="1481028460033"]');
+  const photo=board.querySelector('[data-elem-id="1605036128383"]');
+  function fitForm(){
+    const y=intro.offsetTop+intro.offsetHeight+28;
+    inline.style.setProperty('top',y+'px','important');
+    const end=Math.max(y+inline.offsetHeight,photo.offsetTop+photo.offsetHeight);
+    board.style.setProperty('height',(end+52)+'px','important');
+  }
+  const fitObserver=new ResizeObserver(fitForm);
+  [inline,intro,photo].forEach(el=>fitObserver.observe(el));
+  window.addEventListener('resize',fitForm);
+  window.addEventListener('load',fitForm);
+  fitForm();
   for (const button of [banner,bar].map(e=>e.querySelector('button'))) button.onclick=()=>{
     dialog.showModal();
     dialog.scrollTop=0;
@@ -45,23 +107,7 @@
     const b=dialog.getBoundingClientRect();
     if(e.target===dialog && (e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom))dialog.close();
   };
-  dialog.onclose=()=>{
-    form.reset();
-    student.setCustomValidity('');
-    tel.setCustomValidity('');
-    form.hidden=false;
-    status.hidden=true;
-  };
-  student.oninput=()=>student.setCustomValidity(student.value.trim()?'':'Укажи имя');
-  tel.oninput=()=>tel.setCustomValidity(/^(?:[78])?\d{10}$/.test(tel.value.replace(/[\s()+-]/g,''))?'':'Проверь номер телефона');
-  window.addEventListener('submit',e=>{
-    if(e.target!==form)return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    form.hidden=true;
-    status.hidden=false;
-    dialog.querySelector('.trial-close').focus();
-  },true);
+  dialog.onclose=resetModal;
   const menu=document.querySelector('.tmenu-mobile_positionfixed');
   function refresh(){
     const top=menu && menu.offsetWidth ? Math.max(0,menu.getBoundingClientRect().bottom):0;
@@ -74,3 +120,4 @@
   new ResizeObserver(refresh).observe(hero);
   refresh();
 })();
+

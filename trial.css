@@ -49,3 +49,26 @@ html:has(.trial-dialog[open]){overflow:hidden}
  .trial-banner .trial-open{font-size:clamp(11px,3.1vw,14px)}
  #rec548490078 [data-elem-id="1470210011265"]{translate:0 -25px}
 }
+#rec539871144 .yd-contact{position:absolute!important;display:block!important;height:auto!important}
+.yd-signup,.yd-result{color:#111;font:500 15px/1.45 Montserrat,Arial,sans-serif}
+.yd-signup[hidden],.yd-result[hidden]{display:none!important}
+.yd-fields{display:grid;gap:16px;margin:0 0 20px}
+@media(min-width:960px){.yd-contact .yd-fields{grid-template-columns:1fr 1fr;gap:24px}}
+.yd-signup .yd-fields label{display:block;margin:0;font-size:16px;font-weight:700;min-width:0}
+.yd-signup .yd-fields input{display:block;width:100%;box-sizing:border-box;font:500 16px Montserrat,Arial,sans-serif;padding:12px 2px;border:0;border-radius:0;border-bottom:1px solid #f43a1b;background:white;color:#111}
+.yd-signup :focus-visible{outline:2px solid #2767ba;outline-offset:2px}
+.yd-signup .yd-check{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;cursor:pointer;font-size:14px;font-weight:500}
+.yd-signup .yd-check input{flex:0 0 21px;width:21px;height:21px;margin:0;padding:0;accent-color:#111;appearance:auto}
+.yd-signup .yd-check small{color:#595959;font-size:inherit}
+.yd-signup .yd-check a{color:inherit!important;text-decoration:underline!important;text-underline-offset:2px}
+.yd-signup [role=alert]:not(:empty){display:block;color:#ae1d0b;font-size:13px;font-weight:600;margin-top:6px}
+.yd-required,.yd-demo{font-size:13px;color:#555;margin:12px 0}
+.yd-signup .trial-open{width:100%;max-width:360px;font-size:14px}
+.yd-demo{margin-bottom:0}
+.trial-dialog .yd-signup .yd-check{font-size:13px}
+@media(max-width:479px){
+ #rec539871144 .yd-contact,#rec539871144 [data-elem-id="1481028460033"],#rec539871144 [data-elem-id="1470210011265"]{width:calc(100% - 40px)!important;left:20px!important}
+ #rec539871144 [data-elem-id="1470210011265"] .tn-atom{font-size:clamp(23px,7.5vw,30px)!important}
+ .yd-signup .trial-open{font-size:13px}
+}
+@media(max-width:600px){body:has(.yd-contact input:focus) .trial-bar{display:none}}
