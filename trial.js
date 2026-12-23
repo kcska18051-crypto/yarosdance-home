@@ -129,6 +129,38 @@
     form.prepend(summary, branch);
   }
 
+  function bindDirection(host, reset, modal) {
+    const form = host.querySelector('form');
+    const category = form.querySelector('[name=category]');
+    category.closest('label').hidden = true;
+    const box = inline.closest('#form');
+    if (modal) {
+      const tabs = [...document.querySelectorAll('#styles button')];
+      const label = document.createElement('label');
+      label.textContent = 'Направление';
+      const select = document.createElement('select');
+      tabs.forEach(tab => select.add(new Option(tab.textContent, tab.textContent)));
+      select.onchange = () => tabs[select.selectedIndex].click();
+      label.append(select);
+      form.querySelector('.yd-fields').prepend(label);
+      select.name = 'style';
+      dialog.querySelector('p').textContent = document.querySelector('h1').textContent;
+    } else {
+      const style = document.createElement('input');
+      style.type = 'hidden';
+      style.name = 'style';
+      form.append(style);
+    }
+    const sync = () => {
+      if (form.hidden) reset();
+      category.value = box.dataset.category;
+      form.elements.namedItem('style').value = box.dataset.style;
+    };
+    box.addEventListener('stylechange',sync);
+    sync();
+    return sync;
+  }
+
   if (inline.dataset.branch) {
     signup(inline, 'branch');
     const anchor = document.createElement('span');
@@ -136,28 +168,15 @@
     inline.prepend(anchor);
     fitInlineForm();
   } else if (!hero) {
-    dialog.remove();
-    const box = inline.closest('#form');
-    const reset = signup(inline,'detail');
-    const form = inline.querySelector('form');
-    const category = form.querySelector('[name=category]');
-    category.closest('label').hidden = true;
-    const style = document.createElement('input');
-    style.type='hidden';
-    style.name='style';
-    form.append(style);
-    const sync = () => {
-      if (form.hidden) reset();
-      category.value=box.dataset.category;
-      style.value=box.dataset.style;
-    };
-    box.addEventListener('stylechange',sync);
-    sync();
-    return;
+    bindDirection(inline, signup(inline,'detail'), false);
   }
   const resetModal=signup(dialog.querySelector('.yd-modal-contact'),'modal');
-  document.querySelectorAll('.trial-banner button,.trial-bar button,.branch-trial').forEach(button=>{
+  const syncDirection = !hero && !branchButton
+    ? bindDirection(dialog.querySelector('.yd-modal-contact'), resetModal, true)
+    : null;
+  document.querySelectorAll('.trial-banner button,.trial-bar button,.branch-trial,[data-book]').forEach(button=>{
     button.onclick=()=>{
+      syncDirection?.();
       dialog.showModal();
       dialog.scrollTop=0;
     };
@@ -168,6 +187,7 @@
     if(e.target===dialog && (e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom))dialog.close();
   };
   dialog.onclose=resetModal;
+  if (syncDirection) return;
 
   if (hero) {
     signup(inline,'main');

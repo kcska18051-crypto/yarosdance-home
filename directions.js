@@ -48,10 +48,6 @@ selectStyle(Math.max(0,names.indexOf(params.get('style'))));
 const primary=document.querySelector('#direction-signup');
 const bar=document.querySelector('.trial-bar');
 const bottom=document.querySelector('.end-book');
-primary.onclick=()=>document.querySelector('#choose').scrollIntoView();
-document.querySelectorAll('[data-book]').forEach(button=>{
-  button.onclick=()=>formBox.scrollIntoView({block:'start'});
-});
 function pin(){
   const r=formBox.getBoundingClientRect();
   bar.hidden=primary.getBoundingClientRect().bottom>0 || (r.top<=100 && r.bottom>0) || bottom.getBoundingClientRect().top<innerHeight-30;
