@@ -40,7 +40,6 @@
         <label class="yd-check"><input type="checkbox"><span>Согласен на получение рекламных и информационных рассылок <small>(необязательно)</small></span></label>
         <div class="yd-required">* Обязательные поля и согласие</div>
         <button class="trial-open" type="submit">Хочу на занятие</button>
-        <div class="yd-demo">Демонстрационная форма. Данные не сохраняются и не отправляются.</div>
       </form>
       <p class="yd-result" tabindex="-1" hidden>Форма заполнена. Это демонстрация, заявка не отправлена.</p>`;
     const form = host.querySelector('form');
