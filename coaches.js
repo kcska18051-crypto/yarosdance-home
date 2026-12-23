@@ -7,9 +7,10 @@ const branchRosters = {
 function setupCoaches() {
   const region = document.querySelector('.coach-carousel');
   const roster = branchRosters[region.dataset.branch];
+  const pageStyles = Array.from(document.querySelectorAll('#styles button'), tab => tab.textContent);
   const profiles = roster
     ? (roster.length ? roster : Array.from({length: 5}, () => ({style: 'Направление'})))
-    : sampleStyles.map(style => ({style}));
+    : sampleStyles.map((style, i) => ({style: pageStyles.length ? pageStyles[i % pageStyles.length] : style}));
   const names = profiles.map(profile => profile.style);
   const track = region.querySelector('#coach-track');
   const viewport = track.parentElement;
