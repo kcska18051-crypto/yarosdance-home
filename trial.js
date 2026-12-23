@@ -1,25 +1,28 @@
 (() => {
   const hero = document.querySelector('#rec548490078');
-  if (hero) {
-  const slot = hero.querySelector('[data-elem-id="1674223885709"]');
+  const branchButton = document.querySelector('.branch-trial');
   const offer = '<strong>Первое пробное занятие — бесплатно!</strong><button type="button" class="trial-open" aria-haspopup="dialog">Хочу на пробное занятие</button>';
-  const banner = document.createElement('div');
-  banner.className = 'trial-banner';
-  banner.innerHTML = offer;
-  slot.replaceChildren(banner);
-  const bar = document.createElement('div');
-  bar.className = 'trial-bar';
-  bar.hidden = true;
-  bar.innerHTML = '<div class="trial-row">'+offer+'</div>';
-  const phone = document.querySelector('a[href^="tel:"]');
-  if (phone) {
-    const link = document.createElement('a');
-    link.href = phone.href;
-    link.textContent = '66-23-53';
-    link.setAttribute('aria-label','Позвонить в ЯросДанс');
-    bar.append(link);
+  if (hero) {
+    const slot = hero.querySelector('[data-elem-id="1674223885709"]');
+    const banner = document.createElement('div');
+    banner.className = 'trial-banner';
+    banner.innerHTML = offer;
+    slot.replaceChildren(banner);
   }
-  document.body.append(bar);
+  if (hero || branchButton) {
+    const bar = document.createElement('div');
+    bar.className = 'trial-bar';
+    bar.hidden = true;
+    bar.innerHTML = '<div class="trial-row">'+offer+'</div>';
+    const phone = document.querySelector('a[href^="tel:"]');
+    if (phone) {
+      const link = document.createElement('a');
+      link.href = phone.href;
+      link.textContent = '66-23-53';
+      link.setAttribute('aria-label','Позвонить в ЯросДанс');
+      bar.append(link);
+    }
+    document.body.append(bar);
   }
   const dialog = document.createElement('dialog');
   dialog.className = 'trial-dialog';
@@ -166,21 +169,27 @@
   };
   dialog.onclose=resetModal;
 
-  if (!hero) return;
-  const banner = hero.querySelector('.trial-banner');
+  if (hero) {
+    signup(inline,'main');
+    fitInlineForm();
+  }
+  const banner = branchButton || hero.querySelector('.trial-banner');
   const bar = document.querySelector('.trial-bar');
-  signup(inline,'main');
-  fitInlineForm();
-  const menu=document.querySelector('.tmenu-mobile_positionfixed');
+  const menus = document.querySelectorAll(branchButton
+    ? '.tmenu-mobile_positionfixed,.t456__positionfixed'
+    : '.tmenu-mobile_positionfixed');
   function refresh(){
-    const top=menu && menu.offsetWidth ? Math.max(0,menu.getBoundingClientRect().bottom):0;
+    const top = Math.max(0, ...Array.from(menus, menu => menu.offsetWidth ? menu.getBoundingClientRect().bottom : 0));
     bar.hidden=banner.getBoundingClientRect().bottom>top;
     bar.style.top=top+'px';
     document.documentElement.style.scrollPaddingTop=(top+bar.offsetHeight+8)+'px';
   }
   window.addEventListener('scroll',refresh,{passive:true});
   window.addEventListener('resize',refresh);
-  new ResizeObserver(refresh).observe(hero);
+  const observer = new ResizeObserver(refresh);
+  observer.observe(hero || branchButton);
+  menus.forEach(menu => observer.observe(menu));
+  window.addEventListener('load', refresh);
   refresh();
 })();
 
