@@ -47,9 +47,9 @@
           <label>Имя ученика *<input required type="text" maxlength="80" aria-describedby="${prefix}-name"><span id="${prefix}-name" role="alert"></span></label>
           <label>Телефон для связи *<input required type="tel" maxlength="24" placeholder="+7 (___) ___-__-__" aria-describedby="${prefix}-phone"><span id="${prefix}-phone" role="alert"></span></label>
         </div>
-        <label class="yd-check"><input type="checkbox" required aria-describedby="${prefix}-consent"><span>Даю согласие на обработку персональных данных для связи по заявке в соответствии с <a href="https://docs.google.com/document/d/1ZJkn0RsAMtbdp8VUvJHXmqocvirtLsJZvgjGSw4hsIg/edit" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>. *</span></label>
+        <label class="yd-check"><input type="checkbox" required aria-describedby="${prefix}-consent"><span>Даю <a href="docs/personal-data.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">согласие на обработку персональных данных</a> для связи по заявке в соответствии с <a href="docs/privacy.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">политикой конфиденциальности</a>. *</span></label>
         <span id="${prefix}-consent" role="alert"></span>
-        <label class="yd-check"><input type="checkbox"><span>Согласен на получение рекламных и информационных рассылок <small>(необязательно)</small></span></label>
+        <label class="yd-check"><input type="checkbox"><span>Даю <a href="docs/mailing.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">согласие на рекламную и информационную рассылку</a> <small>(необязательно)</small></span></label>
         <div class="yd-required">* Обязательные поля и согласие</div>
         <button class="trial-open" type="submit">Хочу на занятие</button>
       </form>
