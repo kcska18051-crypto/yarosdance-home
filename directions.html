@@ -7,14 +7,28 @@
 <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
 <title>Направления — ЯросДанс</title>
 <link rel="stylesheet" href="./trial.css?v=category1">
-<link rel="stylesheet" href="./directions.css">
-<script defer src="./directions.js"></script>
+<link rel="stylesheet" href="./directions.css?v=hero1">
+<script defer src="./directions.js?v=hero1"></script>
 <script defer src="./trial.js?v=categories2"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Unbounded:wght@700;800;900&amp;display=swap">
 </head>
 <body class="yd-detail">
-<main class="yd-wire">
-  <nav><a href="./#directions">← Все направления</a><span>ЯросДанс</span></nav>
-  <h1>Направления</h1>
+<header class="school-head"><nav class="wrap">
+<a href="./" aria-label="ЯросДанс — главная"><img width="74" height="44" src="https://static.tildacdn.com/tild3635-3832-4039-b762-396236613336/__1.png" alt="ЯросДанс"></a>
+<a href="./#directions">Все направления</a><a class="wide" href="#team">Тренеры</a><a class="wide" href="#timetable">Расписание</a><a href="tel:+74852662353">66-23-53</a>
+</nav></header>
+<main>
+<section class="dance-cover">
+<img id="cover-photo" src="https://static.tildacdn.com/tild3431-3162-4963-b064-323737643935/IMG_5234_2.JPG" alt="" fetchpriority="high">
+<div class="wrap">
+<a href="#choose" class="change">Выбрать другой стиль ↓</a>
+<h1 id="style-name" aria-live="polite"></h1>
+<p id="description"></p>
+<div class="invite"><strong>Первое пробное занятие — бесплатно!</strong>
+<button id="direction-signup" class="trial-open" aria-haspopup="dialog">Хочу на пробное занятие</button></div>
+</div></section>
+<section class="wrap part" id="choose">
+<h2>Выбери направление</h2>
   <div class="yd-filters">
     <label>Кто будет заниматься?
       <select id="age-choice">
@@ -35,20 +49,20 @@
   </div>
   <div id="styles" role="group" aria-label="Танцевальные направления"></div>
   <p class="yd-hint">Примеры направлений. Список для каждой возрастной группы уточняется.</p>
-  <section class="yd-overview">
-    <div class="yd-media">Фото или видео занятия</div>
-    <div class="yd-summary">
-      <h2 id="style-name" aria-live="polite"></h2>
-      <p>Описание направления, уровень подготовки и программа первого занятия</p>
-      <button id="direction-signup" type="button" aria-haspopup="dialog">Хочу на пробное занятие</button>
-    </div>
-  </section>
-  <h2>Команда тренеров</h2>
-  <div class="yd-coaches">
-    <div>Фото и имя тренера</div><div>Фото и имя тренера</div><div>Фото и имя тренера</div>
-  </div>
-  <h2>Расписание</h2>
-  <div class="yd-schedule">Филиал, дни и время занятий, тренер группы</div>
-</main>
-</body>
-</html>
+
+</section>
+<section class="first"><div class="wrap part split">
+<div><h2>Первое занятие</h2><p id="lesson"></p></div>
+<div><details open><summary>Что взять с собой?</summary><p>Одежду, в которой удобно двигаться, и бутылку воды. <span id="shoes"></span></p></details>
+<details><summary>Если я никогда не танцевал?</summary><p>Скажи об этом администратору. Он поможет подобрать группу по возрасту и уровню подготовки.</p></details>
+<details><summary>Что будет после заявки?</summary><p>Администратор свяжется с тобой, чтобы уточнить филиал и время первого занятия.</p></details></div>
+</div></section>
+<section id="team" class="wrap part"><h2>Команда тренеров</h2>
+<div class="yd-coaches"><div>Фото и имя тренера</div><div>Фото и имя тренера</div><div>Фото и имя тренера</div></div>
+<p class="yd-hint">В карточках появятся направления тренера, возраст групп и филиалы.</p></section>
+<section id="timetable"><div class="wrap part split">
+<div><h2>Расписание</h2><p id="group"></p><p>Время занятий зависит от филиала и группы. Уточни расписание у администратора по телефону <a href="tel:+74852662353">66-23-53</a> или оставь заявку.</p></div>
+<div class="end-book"><button class="trial-open" data-book>Хочу на пробное занятие</button><a href="./#branches">Посмотреть филиалы →</a></div>
+</div></section></main>
+<div class="trial-bar" hidden><div class="trial-row"><strong>Первое пробное занятие — бесплатно!</strong><button class="trial-open" data-book>Хочу на пробное занятие</button></div><a href="tel:+74852662353" aria-label="Позвонить в ЯросДанс">66-23-53</a></div>
+</body></html>
