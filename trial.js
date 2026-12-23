@@ -32,8 +32,17 @@
     host.innerHTML = `
       <form class="yd-signup" autocomplete="off" novalidate>
         <div class="yd-fields">
+          <label class="yd-category">Кто будет заниматься? *
+            <select required name="category" aria-describedby="${prefix}-category">
+              <option value="" disabled selected>Выберите категорию</option>
+              <option value="child">Ребёнок</option>
+              <option value="teen">Подросток</option>
+              <option value="adult">Взрослый</option>
+            </select>
+            <span id="${prefix}-category" role="alert"></span>
+          </label>
           <label>Имя ученика *<input required type="text" maxlength="80" aria-describedby="${prefix}-name"><span id="${prefix}-name" role="alert"></span></label>
-          <label>Телефон *<input required type="tel" maxlength="24" placeholder="+7 (___) ___-__-__" aria-describedby="${prefix}-phone"><span id="${prefix}-phone" role="alert"></span></label>
+          <label>Телефон для связи *<input required type="tel" maxlength="24" placeholder="+7 (___) ___-__-__" aria-describedby="${prefix}-phone"><span id="${prefix}-phone" role="alert"></span></label>
         </div>
         <label class="yd-check"><input type="checkbox" required aria-describedby="${prefix}-consent"><span>Даю согласие на обработку персональных данных для связи по заявке в соответствии с <a href="https://docs.google.com/document/d/1ZJkn0RsAMtbdp8VUvJHXmqocvirtLsJZvgjGSw4hsIg/edit" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>. *</span></label>
         <span id="${prefix}-consent" role="alert"></span>
@@ -45,7 +54,9 @@
     const form = host.querySelector('form');
     const status = host.querySelector('.yd-result');
     const [name,phone,consent] = form.querySelectorAll('input');
+    const category = form.querySelector('select');
     const checks = new Map([
+      [category, () => category.value ? '' : 'Выбери, кто будет заниматься'],
       [name, () => name.value.trim() ? '' : 'Укажи имя ученика'],
       [phone, () => /^(?:[78])?\d{10}$/.test(phone.value.replace(/[\s()+-]/g,'')) ? '' : 'Укажи телефон с кодом города или оператора'],
       [consent, () => consent.checked ? '' : 'Подтверди согласие на обработку данных']
