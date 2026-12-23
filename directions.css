@@ -23,9 +23,7 @@
 .school-head a{text-decoration:none}
 .school-head a:first-child{margin-right:auto}
 .school-head a:hover,.change:hover{color:#ffc700}
-.dance-cover{position:relative;isolation:isolate;background:#191511;color:white;display:grid;align-items:center;min-height:clamp(550px,74svh,800px);padding:60px 0}
-.dance-cover img,.dance-cover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.dance-cover:after{content:"";background:linear-gradient(90deg,#000d,rgba(0,0,0,.48) 62%,#0002),linear-gradient(0deg,#0008,transparent 60%);z-index:-1}
+.dance-cover{position:relative;isolation:isolate;background:#555;color:white;display:grid;align-items:center;min-height:clamp(550px,74svh,800px);padding:60px 0}
 .yd-detail h1,.yd-detail h2,.yd-detail .trial-open,.yd-detail .trial-dialog h2{font-family:Unbounded,Arial,sans-serif;font-weight:800}
 .yd-detail h1{font-size:clamp(36px,5vw,74px);line-height:1.1;max-width:18ch;text-transform:uppercase;margin:26px 0 20px;overflow-wrap:anywhere;text-wrap:balance}
 .yd-detail h2{font-size:clamp(25px,3.3vw,44px);line-height:1.16;margin:0 0 28px}
@@ -70,7 +68,6 @@
  .school-head nav{font-size:clamp(11px,3.25vw,14px);gap:12px}
  .school-head img{width:58px;height:38px}
  .dance-cover{padding:36px 0;min-height:clamp(430px,72svh,620px)}
- .dance-cover:after{background:linear-gradient(0deg,#000e,#0007 90%)}
  .yd-detail h1{font-size:clamp(29px,8vw,44px);max-width:100%;margin:20px 0}
  .yd-detail h1.long{font-size:5.65vw}
  #description{font-size:16px;margin-bottom:26px}

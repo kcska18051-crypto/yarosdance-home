@@ -13,7 +13,6 @@ const programs = [
  ['Танцевальный стиль с Ямайки. Узнаваемые шаги и движения корпуса следуют за акцентами музыки.', 'Попробуй базовый шаг, добавь движение плеч и соедини их под музыку.'],
  ['Исследуй, как меняется движение от дыхания, паузы и переноса веса. Здесь важны и плавные переходы, и контрасты.', 'Начать можно с баланса, мягких наклонов и переходов между движениями в разном темпе.']
 ];
-const street = document.querySelector('#cover-photo').src;
 const styles = document.querySelector('#styles');
 const buttons = Array.from(dance.options, option => {
   const button = document.createElement('button');
@@ -36,7 +35,6 @@ function updateSelection() {
   document.querySelector('#lesson').textContent=lesson;
   document.querySelector('#group').textContent=title;
   document.querySelector('#shoes').textContent=dance.selectedIndex===0?'Для хип-хопа подойдут удобные кроссовки.':'Уточни у администратора, какая обувь подойдёт для занятия.';
-  document.querySelector('#cover-photo').src=dance.selectedIndex===4?'https://static.tildacdn.com/tild6537-6165-4030-b162-653232353131/IMG_5200.PNG':street;
   document.querySelector('#style-name').textContent = title;
   document.querySelector('h1').classList.toggle('long',dance.selectedIndex===4);
   document.title = title + ' — ЯросДанс';
