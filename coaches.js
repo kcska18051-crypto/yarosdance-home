@@ -1,8 +1,16 @@
 (() => {
-const names = ['Хип-хоп','Брейкинг','Хаус','Дэнсхолл','Современная хореография'];
-// Placeholder cards, one per sample style until the school supplies profiles.
+const sampleStyles = ['Хип-хоп','Брейкинг','Хаус','Дэнсхолл','Современная хореография'];
+// Branch rosters are independent. Empty slots do not imply a confirmed style or teacher.
+const branchRosters = {
+  central: [], avrora: [], frunze: [], trufanova: [], leningradskiy: []
+};
 function setupCoaches() {
   const region = document.querySelector('.coach-carousel');
+  const roster = branchRosters[region.dataset.branch];
+  const profiles = roster
+    ? (roster.length ? roster : Array.from({length: 5}, () => ({style: 'Направление'})))
+    : sampleStyles.map(style => ({style}));
+  const names = profiles.map(profile => profile.style);
   const track = region.querySelector('#coach-track');
   const viewport = track.parentElement;
   const pages = region.querySelector('.yd-review-pages');
@@ -12,7 +20,8 @@ function setupCoaches() {
   const wrap = n => (n + total) % total;
   const cards = names.map((style, i) => {
     const card = document.createElement('figure');
-    card.innerHTML = '<div class="coach-image" aria-hidden="true">Фото</div><figcaption><strong>Фамилия Имя</strong></figcaption>';
+    card.innerHTML = '<div class="coach-image" aria-hidden="true">Фото</div><figcaption><strong></strong></figcaption>';
+    card.querySelector('strong').textContent = profiles[i].name || 'Фамилия Имя';
     card.querySelector('figcaption').append(style);
     card.setAttribute('aria-label', (i+1)+' из '+total);
     return card;
@@ -40,6 +49,7 @@ function setupCoaches() {
     current = wrap(current+delta);
     const start = delta>0 ? previous : current;
     track.replaceChildren(...cards.map((_,i)=>cards[wrap(start+i)]));
+    if (total < 2) return mark();
     const step = track.children[1].offsetLeft-track.children[0].offsetLeft;
     const offset = Math.abs(delta)*step;
     const finish = () => {
