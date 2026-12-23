@@ -101,8 +101,8 @@
 .school-footer{background:#1f1f1f;color:white}
 .motto{text-align:center;font:800 clamp(16px,2vw,24px)/1.5 Unbounded,Arial,sans-serif;background:white;color:black;padding:24px}
 .motto span{color:red}
-.school-footer .t-container{width:min(1160px,90%);margin:auto;display:grid;grid-template-columns:.8fr 1.3fr 1fr 1fr;gap:30px;padding:48px 0;font-size:14px;overflow-wrap:anywhere}
-.school-footer ul{list-style:none;padding:0}
+.school-footer .t-container{width:min(1160px,90%);margin:auto;display:grid;grid-template-columns:.8fr 1.25fr 1fr 1.1fr;gap:30px;padding:48px 0;font-size:14px;overflow-wrap:anywhere}
+.school-footer ul{list-style:none;padding:0;margin:0}
 .school-footer li{margin-bottom:8px}
 .school-footer .t344__title{font-weight:bold;margin-bottom:14px}
 @media(max-width:960px){.school-footer .t-container{grid-template-columns:1fr 1fr}}
@@ -114,4 +114,4 @@
  .yd-detail .dance-cover{min-height:420px}
  .style-book .yd-signup button{font-size:12px;padding-inline:8px}
 }
-@media(max-width:560px){.school-footer .t-container{grid-template-columns:100%}}
+@media(max-width:560px){.school-footer .t-container{grid-template-columns:100%;gap:24px;padding:32px 0}}
