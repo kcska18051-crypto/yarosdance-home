@@ -1,5 +1,5 @@
 (() => {
-const sampleStyles = ['Хип-хоп','Брейкинг','Хаус','Дэнсхолл','Современная хореография'];
+const sampleStyles = ["Базовая расстанцовка","Современный танец","Уличные стили","Электро","GIRLY HIP-HOP","Растяжка","Здоровая спина"];
 // Branch rosters are independent. Empty slots do not imply a confirmed style or teacher.
 const branchRosters = {
   central: [], avrora: [], frunze: [], trufanova: [], leningradskiy: []
@@ -10,7 +10,7 @@ function setupCoaches() {
   const pageStyles = Array.from(document.querySelectorAll('#styles button'), tab => tab.textContent);
   const profiles = roster
     ? (roster.length ? roster : Array.from({length: 5}, () => ({style: 'Направление'})))
-    : sampleStyles.map((style, i) => ({style: pageStyles.length ? pageStyles[i % pageStyles.length] : style}));
+    : Array.from({length: Math.max(5, pageStyles.length || sampleStyles.length)}, (_, i) => ({style: pageStyles.length ? pageStyles[i % pageStyles.length] : sampleStyles[i]}));
   const names = profiles.map(profile => profile.style);
   const track = region.querySelector('#coach-track');
   const viewport = track.parentElement;
