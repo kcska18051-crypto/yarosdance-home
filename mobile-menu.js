@@ -32,6 +32,7 @@
       <a href="${team}">Тренеры</a>
       <a href="${local('#branches')}">Филиалы</a>
       ${timetable}
+      <details><summary>Цены</summary><p>Первое занятие бесплатно. Абонемент на 12 занятий по 60 минут — 5 000 ₽, по 90 минут — 5 500 ₽. Оплата в филиале.</p></details>
       <a href="${local('#contacts')}">Контакты</a>
       <a class="yd-mobile-signup" href="${form}">Записаться на занятие</a>
     </nav>`;
@@ -67,8 +68,7 @@
   });
   menu.addEventListener('close', () => {
     toggles.forEach(button => button.setAttribute('aria-expanded','false'));
-    const details = menu.querySelector('details');
-    if (details) details.open = false;
+    menu.querySelectorAll('details').forEach(item=>item.open=false);
   });
   window.addEventListener('resize', () => {
     if (menu.open && !Array.from(toggles).some(button => button.offsetWidth)) menu.close();

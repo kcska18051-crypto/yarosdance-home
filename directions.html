@@ -8,12 +8,12 @@
 <title>Направления — ЯросДанс</title>
 <link rel="stylesheet" href="./trial.css?v=compact1">
 <link rel="stylesheet" href="./reviews.css?v=4">
-<link rel="stylesheet" href="./directions.css?v=cover2">
-<script defer src="./directions.js?v=client2"></script>
-<script defer src="./coaches.js?v=client2"></script>
+<link rel="stylesheet" href="./directions.css?v=school3">
+<script defer src="./directions.js?v=school3"></script>
+<script defer src="./coaches.js?v=school3"></script>
 <script defer src="./trial.js?v=popup1"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;family=Unbounded:wght@700;800;900&amp;display=swap">
-<link rel="stylesheet" href="mobile-menu.css"><script defer src="mobile-menu.js"></script></head>
+<link rel="stylesheet" href="mobile-menu.css"><script defer src="mobile-menu.js?v=school3"></script></head>
 <body class="yd-detail">
 <header class="school-head"><nav class="wrap">
 <a href="./" aria-label="ЯросДанс — главная"><img width="74" height="44" src="https://static.tildacdn.com/tild3635-3832-4039-b762-396236613336/__1.png" alt="ЯросДанс"></a>
@@ -34,7 +34,7 @@
 
 <div class="choice-content">
   <div class="style-info" aria-live="polite">
-    <div class="style-photo" id="style-photo"></div>
+    <img class="style-photo" id="style-photo" width="1600" height="1000" alt="" decoding="async">
     <h3 id="style-name"></h3><p id="description"></p>
   </div>
   <div id="form" class="style-book">
@@ -46,9 +46,11 @@
 </section>
 <section class="first"><div class="wrap part split">
 <div><h2>Первое занятие</h2><p id="lesson"></p></div>
-<div><details open><summary>Что взять с собой?</summary><p>Одежду, в которой удобно двигаться, и бутылку воды. <span id="shoes"></span></p></details>
-<details><summary>Если я никогда не танцевал?</summary><p>Скажи об этом администратору. Он поможет подобрать группу по возрасту и уровню подготовки.</p></details>
-<details><summary>Что будет после заявки?</summary><p>Администратор свяжется с тобой, чтобы уточнить филиал и время первого занятия.</p></details></div>
+<div><details open><summary>Что взять с собой?</summary><p><span id="shoes"></span> Возьмите с собой бутылочку воды.</p></details>
+<details><summary>Пробное занятие бесплатное?</summary><p>Первое пробное занятие бесплатно для всех групп. Дополнительных условий и ограничений нет.</p></details>
+<details><summary>Если я никогда не танцевал?</summary><p>Начать заниматься танцами можно без предварительной подготовки. Для этого у нас есть специальные группы для начинающих. Попасть в группу продолжающих можно после просмотра тренером, который оценит уровень подготовки танцора.</p></details>
+<details><summary>Что будет после заявки?</summary><p>После заполнения заявки с вами свяжется администратор филиала. На основе предоставленной информации он поможет подобрать подходящую группу и тренера, согласует время и место проведения пробного занятия.</p></details>
+<details><summary>Сколько стоит абонемент?</summary><p>Абонемент включает 12 занятий. Стоимость абонемента на занятия продолжительностью 60 минут (детские группы до 9 лет) – 5 000 ₽, 90 минут (группы старше 9 лет) – 5 500 ₽. Узнать актуальную стоимость абонементов можно на сайте или у администратора. Оплата производится на филиале.</p></details></div>
 </div></section>
 <section id="team" class="wrap part"><h2>Кто ведёт занятия</h2>
 <p style="max-width:850px;margin-bottom:24px">ЯросДанс сотрудничает с профессиональными танцорами и хореографами, которые делятся своим опытом и помогают ученикам развиваться в выбранном направлении.</p>
@@ -63,7 +65,7 @@
 </div>
 </section>
 <section id="timetable"><div class="wrap part split">
-<div><h2>Расписание</h2><p id="group"></p><p>Время занятий зависит от филиала и группы. Уточни расписание у администратора по телефону <a href="tel:+74852662353">66-23-53</a> или оставь заявку.</p></div>
+<div><h2>Расписание</h2><p id="group"></p><p>Актуальное расписание можно узнать у администратора. Учитывая возраст, уровень подготовки, смену в школе и другие пожелания, администратор подберёт подходящую группу и направит её расписание. Позвоните по телефону <a href="tel:+74852662353">66-23-53</a> или оставьте заявку.</p></div>
 <div class="end-book"><button class="trial-open" data-book aria-haspopup="dialog">Хочу на пробное занятие</button></div>
 </div></section></main>
 <div class="trial-bar" hidden><div class="trial-row"><strong>Первое пробное занятие — бесплатно!</strong><button class="trial-open" data-book aria-haspopup="dialog">Хочу на пробное занятие</button></div><a href="tel:+74852662353" aria-label="Позвонить в ЯросДанс">66-23-53</a></div>
