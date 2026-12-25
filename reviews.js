@@ -27,7 +27,7 @@
   count.className = 'yd-review-status';
   function update() {
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === Number(track.dataset.slidePos))));
-    count.textContent = (Number(track.dataset.slidePos) + 1) + ' РёР· ' + total;
+    count.textContent = (Number(track.dataset.slidePos) + 1) + ' из ' + total;
   }
   function arrow(direction,label) {
     const button = document.createElement('button');
@@ -41,7 +41,7 @@
     };
     return button;
   }
-  nav.append(arrow('left','РџСЂРµРґС‹РґСѓС‰РёР№ РѕС‚Р·С‹РІ'),pages,count,arrow('right','РЎР»РµРґСѓСЋС‰РёР№ РѕС‚Р·С‹РІ'));
+  nav.append(arrow('left','Предыдущий отзыв'),pages,count,arrow('right','Следующий отзыв'));
   section.querySelector('.t958__gallery').after(nav);
   new MutationObserver(update).observe(track,{attributes:true,attributeFilter:['data-slide-pos']});
   update();

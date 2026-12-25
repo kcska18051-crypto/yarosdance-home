@@ -60,7 +60,9 @@
     const form = host.querySelector('form');
     if (inline.dataset.branch) prefillBranch(form);
     const status = host.querySelector('.yd-result');
-    const [name,phone,consent] = form.querySelectorAll('input');
+    const name = form.querySelector('input[type=text]');
+    const phone = form.querySelector('input[type=tel]');
+    const consent = form.querySelector('input[type=checkbox][required]');
     const category = form.querySelector('select');
     const checks = new Map([
       [category, () => category.value ? '' : 'Выбери, кто будет заниматься'],
