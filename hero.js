@@ -5,20 +5,13 @@
   const poster = picture.querySelector('img');
   const hero = picture.closest('.t396__artboard');
   const video = document.createElement('video');
-  video.muted = video.defaultMuted = video.playsInline = video.loop = true;
+  video.autoplay = video.muted = video.defaultMuted = video.playsInline = video.loop = true;
   video.preload = 'none';
   video.setAttribute('aria-hidden', 'true');
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'hero-play';
-  let visible = false, ready = false, manual = false, stopped = false;
-  function label(playing) {
-    button.classList.toggle('playing', playing);
-    button.setAttribute('aria-label', playing ? 'Приостановить видео' : 'Воспроизвести видео');
-  }
+  let visible = false, ready = false;
   function sync() {
     if (!mobile.matches) {
-      button.remove();
+
       if (video.hasAttribute('src')) {
         video.pause();
         video.removeAttribute('src');
@@ -27,9 +20,9 @@
       }
       return;
     }
-    if (!button.isConnected) hero.append(button);
+
     const save = navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType);
-    if (!visible || document.hidden || stopped || (!manual && (!ready || still.matches || save))) {
+    if (!visible || document.hidden || !ready || still.matches || save) {
       video.pause();
       return;
     }
@@ -39,29 +32,18 @@
       picture.after(video);
       video.src = 'assets/school/hero-mobile.mp4';
     }
-    if (video.paused) video.play().catch(() => label(false));
+    if (video.paused) video.play().catch(() => {
+      if (video.paused) video.style.visibility = 'hidden';
+    });
   }
-  label(false);
-  video.onplaying = () => {
-    video.style.visibility = 'visible';
-    label(true);
-  };
-  video.onpause = () => label(false);
-  video.onerror = () => {
-    video.style.visibility = 'hidden';
-    button.hidden = true;
-  };
-  button.onclick = () => {
-    stopped = !video.paused;
-    manual = !stopped;
-    sync();
-  };
+  video.onplaying = () => { video.style.visibility = 'visible'; };
+  video.onerror = () => { video.style.visibility = 'hidden'; };
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();
   }).observe(hero);
   mobile.addEventListener('change', sync);
-  still.addEventListener('change', () => { manual = false; sync(); });
+  still.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   const loaded = () => requestAnimationFrame(() => requestAnimationFrame(() => {
     ready = true;
