@@ -2,7 +2,7 @@ const params = new URLSearchParams(location.search);
 const audiences = {
   child: ['для детей', '5–12 лет', 'Выберите стиль для ребёнка и познакомьтесь с тренером на пробном занятии. Поможем подобрать группу по возрасту и уровню подготовки.'],
   teen: ['для подростков', '13–17 лет', 'Попробуй разные движения, найди свой стиль и познакомься с ребятами, которые любят танцевать.'],
-  adult: ['для взрослых', '17+', 'Выберите стиль и приходите на пробное занятие, даже если раньше не танцевали.']
+  adult: ['для взрослых', '18+', 'Выберите стиль и приходите на пробное занятие, даже если раньше не танцевали.']
 };
 const category = Object.hasOwn(audiences,params.get('category')) ? params.get('category') : 'adult';
 const [audience,age,intro] = audiences[category];
@@ -85,13 +85,6 @@ const courses = {
       "lesson": "Тренировка состоит из двух блоков. В первой части выполняем силовые упражнения с собственным весом, прорабатывая мышцы всего тела. Во второй – переходим к растяжке, работаем над гибкостью, подвижностью и расслаблением мышц. Нагрузка подбирается с учётом индивидуального уровня подготовки.",
       "gear": "Спортивная дышащая форма, носочки",
       "image": "assets/school/style-10.webp"
-    },
-    {
-      "name": "Здоровая спина",
-      "description": "На занятиях уделяют внимание подвижности спины, работе мышц корпуса и осанке.",
-      "lesson": "Попробуй плавные движения для спины и плечевого пояса в спокойном темпе.",
-      "gear": "",
-      "image": "assets/school/style-11.webp"
     }
   ]
 };
@@ -126,7 +119,7 @@ function selectStyle(i){
   formBox.dataset.style=name;
   formBox.dispatchEvent(new Event('stylechange'));
 }
-selectStyle(Math.max(0,names.indexOf(params.get('style')==='Растяжка'?'Растяжка + здоровая спина':params.get('style'))));
+selectStyle(Math.max(0,names.indexOf(['Растяжка','Здоровая спина'].includes(params.get('style'))?'Растяжка + здоровая спина':params.get('style'))));
 const primary=document.querySelector('#direction-signup');
 const bar=document.querySelector('.trial-bar');
 const bottom=document.querySelector('.end-book');

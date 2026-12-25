@@ -1,4 +1,5 @@
 (() => {
+// Each category includes groups whose age range intersects 5–12, 13–17 or 18+.
 const teachers = [
   {"name":"Мария Станкевич","style":"HIP-HOP","groups":["child"],"branch":["leningradskiy"],"photo":"coach-1"},
   {"name":"Ольга Пузыренко","style":"Современный танец","groups":["child"],"branch":["leningradskiy"],"photo":"coach-2"},
@@ -26,7 +27,7 @@ const teachers = [
   {"name":"Яна Яковлева","style":"HIP-HOP","groups":["child"],"branch":["central"],"photo":"coach-24"},
   {"name":"Екатерина Баранова","style":"HIP-HOP","groups":["child","teen"],"branch":["central"],"photo":"coach-25"},
   {"name":"Диана Соколова","style":"HIP-HOP","groups":["child","teen"],"branch":["central","frunze"],"photo":"coach-26"},
-  {"name":"Анастасия Антонова","style":"HIP-HOP","groups":["adult"],"branch":["central"],"photo":"coach-27"},
+  {"name":"Анастасия Антонова","style":"HIP-HOP","groups":["teen","adult"],"branch":["central"],"photo":"coach-27"},
   {"name":"Варвара Пролеева","style":"Мягкая сила + растяжка","groups":["teen","adult"],"branch":["central"],"photo":"coach-28"},
   {"name":"Виктория Шерстобоева","style":"Современный танец","groups":["teen"],"branch":["frunze"],"photo":"coach-29"}
 ];
